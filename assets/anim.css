@@ -1,0 +1,17 @@
+@keyframes naik{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes kilau{to{background-position:200% 0}}
+@keyframes buka{from{opacity:0;transform:translateY(7%)}to{opacity:1;transform:none}}
+@keyframes denyut{50%{box-shadow:0 0 22px rgba(79,227,214,.55)}}
+.page.active>*{animation:naik .5s cubic-bezier(.2,.8,.2,1) backwards}
+.page.active>:nth-child(2){animation-delay:.06s}.page.active>:nth-child(3){animation-delay:.12s}.page.active>:nth-child(4){animation-delay:.18s}.page.active>:nth-child(n+5){animation-delay:.24s}
+.pcard,.recent-item,.hist-item,.tl-row,.ep-btn{animation:naik .45s ease backwards}
+.pcard:nth-child(2),.hist-item:nth-child(2),.tl-row:nth-child(2){animation-delay:.07s}.pcard:nth-child(3),.hist-item:nth-child(3),.tl-row:nth-child(3){animation-delay:.14s}
+.modal:not([hidden]){animation:buka .35s cubic-bezier(.2,.8,.2,1)}
+.pcard,.recent-item,.hist-item,.tl-row,button{transition:scale .15s}
+.pcard:active,.recent-item:active,.hist-item:active,.tl-row:active,button:active{scale:.94}
+.exp-bar i{background:linear-gradient(90deg,#35c9d6,#7a6bff,#e06bd8,#35c9d6);background-size:200% 100%;animation:kilau 2.5s linear infinite}
+.sec-head h2,.top-head h1{background:linear-gradient(90deg,#fff,#9fb0ff,#4fe3d6,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:kilau 6s linear infinite}
+.minigame-btn{animation:denyut 2.4s ease infinite}
+/* Angka progres palsu disembunyikan */
+.hist-bar{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

@@ -8,5 +8,10 @@ window.RENIME_CONFIG = {
   minigameTitle: 'RaDelWish MANIA',
 };
 
-// Muat tema liquid glass
-document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="assets/liquid.css">');
+// Muat tema, animasi, dan perbaikan
+document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="assets/liquid.css"><link rel="stylesheet" href="assets/anim.css">');
+document.addEventListener('DOMContentLoaded', () => {
+  const s = document.createElement('script');
+  s.src = 'assets/fx.js';
+  document.body.appendChild(s);
+});
