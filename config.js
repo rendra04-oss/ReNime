@@ -8,12 +8,13 @@ window.RENIME_CONFIG = {
   minigameTitle: 'RaDelWish MANIA',
 };
 
-// Muat tema, animasi, perbaikan, dan fitur tambahan
+// Muat tema, animasi, perbaikan, dan fitur tambahan (berurutan)
 document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="assets/liquid.css"><link rel="stylesheet" href="assets/anim.css">');
 document.addEventListener('DOMContentLoaded', () => {
-  ['assets/fx.js', 'assets/extra.js'].forEach((src) => {
+  ['assets/fx.js', 'assets/extra.js', 'assets/level.js'].forEach((src) => {
     const s = document.createElement('script');
     s.src = src;
+    s.async = false;
     document.body.appendChild(s);
   });
 });
