@@ -1,0 +1,11 @@
+{
+  "appId": "com.renime.app",
+  "appName": "ReNime",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

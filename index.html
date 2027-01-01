@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>ReNime</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Splash Intro Video (tap untuk lewati) -->
+  <div id="splash" onclick="closeSplash()">
+    <video id="splash-vid" src="assets/renime_intro.mp4" autoplay muted playsinline></video>
+    <button class="splash-skip" type="button">Lewati</button>
+  </div>
+
+  <!-- Main Scroll Area -->
+  <main id="app">
+    <!-- TAB 1: HOME -->
+    <section id="tab-home" class="page active">
+      <div class="profile-card">
+        <div class="pf-top">
+          <div class="pf-avatar-wrap">
+            <img id="pf-avatar" src="assets/icon-512.png" alt="Avatar" />
+          </div>
+          <div class="pf-meta">
+            <div class="pf-name-row">
+              <b id="pf-name">Wibu ReNime</b>
+              <span class="verified">✓</span>
+            </div>
+            <div class="pf-badges">
+              <span class="clan-tag">RNM</span>
+              <span class="lvl-pill" id="pf-lvl">Lvl. 1</span>
+            </div>
+          </div>
+          <button class="icon-btn bell" onclick="openModal('modal-notif')" aria-label="Notifikasi">
+            🔔<i class="badge">1</i>
+          </button>
+        </div>
+        <div class="exp-row">
+          <span>EXP</span>
+          <div class="exp-bar"><i id="exp-fill" style="width:28%"></i></div>
+          <small id="exp-txt">280 / 1.000</small>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="search-input" type="search" placeholder="Cari Anime Di Sini" enterkeyhint="search" />
+        </div>
+        <button class="minigame-btn" type="button" onclick="openMinigame()">
+          <span>🎮</span> Minigame
+        </button>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-head">🏆 TOP CLAN <small>Siap disambung Firebase</small></div>
+        <div class="clan-grid">
+          <div class="clan-hero">
+            <span class="clan-rank">1</span>
+            <b>ReNime Club</b>
+            <small>Lvl 248 · 2.375 anggota</small>
+          </div>
+          <div class="clan-side">
+            <div class="clan-mini"><b>2 · RaDelWish</b><span>Lvl 241</span></div>
+            <div class="clan-mini"><b>3 · NightWatch</b><span>Lvl 240</span></div>
+            <div class="clan-mini"><b>4 · Wibu Santai</b><span>Lvl 236</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="premium-bar" onclick="openModal('modal-settings')">
+        <span class="prem-pill">👑 Premium</span>
+        <span class="prem-txt">Aktif, sisa <b>4 hari</b></span>
+        <span class="chev">›</span>
+      </div>
+
+      <div class="sec-head">
+        <h2>Terakhir Ditonton</h2>
+        <button class="pill-btn" onclick="switchTab('history')">Lihat Lainnya ›</button>
+      </div>
+      <div id="recent-row" class="hscroll"></div>
+
+      <div class="chat-ticker" onclick="switchTab('timeline')">
+        <span class="global-pill">💬 Global</span>
+        <span class="ticker-txt"><b>ReNime:</b> Selamat datang! Nonton anime & main RaDelWish bareng.</span>
+        <span class="badge red">1</span>
+      </div>
+
+      <div class="sec-head">
+        <h2 id="grid-title">New Update Anime</h2>
+        <button class="pill-btn" onclick="switchTab('schedule')">Lihat Jadwal ›</button>
+      </div>
+      <div id="anime-grid" class="poster-grid"></div>
+      <div id="home-status" class="status-msg" hidden></div>
+      <button id="load-more" class="load-more" type="button" onclick="loadMore()" hidden>Muat Lebih Banyak</button>
+    </section>
+
+    <!-- TAB 2: JADWAL -->
+    <section id="tab-schedule" class="page">
+      <div class="top-head">
+        <h1>Jadwal</h1>
+        <div class="seg" id="sched-seg">
+          <button class="on" onclick="setSchedFilter('all', this)">Semua</button>
+          <button onclick="setSchedFilter('sub', this)">Subscribed</button>
+        </div>
+      </div>
+      <div id="day-strip" class="day-strip"></div>
+      <div class="sched-subhead">
+        <b id="sched-day-title">Sabtu</b>
+        <span id="sched-count">Update rilis terbaru</span>
+      </div>
+      <div id="schedule-list" class="timeline-list"></div>
+    </section>
+
+    <!-- TAB 3: RIWAYAT -->
+    <section id="tab-history" class="page">
+      <div class="top-head">
+        <h1>Riwayat</h1>
+        <div class="seg" id="hist-seg">
+          <button class="on" onclick="setHistMode('single', this)">Single</button>
+          <button onclick="setHistMode('multi', this)">Multi</button>
+        </div>
+      </div>
+      <div id="hist-hero"></div>
+      <div id="history-list"></div>
+    </section>
+
+    <!-- TAB 4: SUBSCRIBED -->
+    <section id="tab-subscribed" class="page">
+      <div class="top-head">
+        <h1>Subscribed</h1>
+        <span class="muted" id="sub-meta">0 anime</span>
+      </div>
+      <div class="chip-row">
+        <button class="chip on" onclick="setSubFilter('all', this)">Semua</button>
+        <button class="chip" onclick="setSubFilter('ongoing', this)">Ongoing</button>
+        <button class="chip" onclick="setSubFilter('completed', this)">Completed</button>
+      </div>
+      <div id="sub-grid" class="poster-grid"></div>
+    </section>
+
+    <!-- TAB 5: TIMELINE -->
+    <section id="tab-timeline" class="page">
+      <div class="tl-head">
+        <div class="pf-top">
+          <div class="pf-avatar-wrap"><img src="assets/icon-512.png" alt="Avatar" /></div>
+          <div class="pf-meta">
+            <div class="pf-name-row"><b id="tl-name">Wibu ReNime</b><span class="verified">✓</span></div>
+            <div class="pf-badges"><span class="clan-tag">RNM</span><span class="lvl-pill">Lvl. 1</span></div>
+          </div>
+          <button class="icon-btn" onclick="openModal('modal-settings')" aria-label="Pengaturan">⚙️</button>
+        </div>
+        <div class="wallet-row">
+          <div class="wallet-box"><b>2.754</b><small>💎 RDW Gems</small></div>
+          <div class="wallet-box"><b>∞</b><small>🔑 Key</small></div>
+        </div>
+      </div>
+      <div id="timeline-feed" class="feed-list"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation (5 tabs matching reference) -->
+  <nav id="bnav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="ni">🏠</span><small>Home</small>
+    </button>
+    <button class="nav-btn" data-tab="schedule" onclick="switchTab('schedule')">
+      <span class="ni">📅</span><small>Jadwal</small>
+    </button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history')">
+      <span class="ni">🕘</span><small>History</small>
+    </button>
+    <button class="nav-btn" data-tab="subscribed" onclick="switchTab('subscribed')">
+      <span class="ni">📺</span><small>Subscribed</small>
+    </button>
+    <button class="nav-btn" data-tab="timeline" onclick="switchTab('timeline')">
+      <span class="ni av"><img src="assets/icon-512.png" alt="Me" /></span><small>Timeline</small>
+    </button>
+  </nav>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div id="modal-player" class="modal" hidden>
+    <div class="modal-head">
+      <button class="back-btn" onclick="closePlayer()">←</button>
+      <b id="player-title">Memuat...</b>
+      <button id="btn-sub" class="sub-btn" onclick="toggleSubscribe()">+ Sub</button>
+    </div>
+    <div id="player-box" class="player-box"></div>
+    <div class="ep-wrap">
+      <div class="sec-head"><h3>Daftar Episode</h3><small id="ep-count" class="muted"></small></div>
+      <div id="ep-list" class="ep-grid"></div>
+    </div>
+  </div>
+
+  <!-- MINIGAME MODAL (RaDelWish MANIA) -->
+  <div id="modal-game" class="modal game-modal" hidden>
+    <div class="game-bar">
+      <button class="back-btn" onclick="closeMinigame()">← Anime</button>
+      <b>RaDelWish MANIA</b>
+      <button class="pill-btn" onclick="reloadMinigame()">Muat ulang</button>
+    </div>
+    <iframe id="game-frame" title="RaDelWish MANIA" allow="autoplay; fullscreen; microphone"></iframe>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="modal-settings" class="modal" hidden>
+    <div class="modal-head">
+      <button class="back-btn" onclick="closeModal('modal-settings')">←</button>
+      <b>Setting Aplikasi</b>
+      <span></span>
+    </div>
+    <div class="settings-body">
+      <div class="set-group">
+        <h4>Profil</h4>
+        <label class="set-row"><span>Nama tampilan</span><input id="set-name" type="text" maxlength="20" /></label>
+      </div>
+      <div class="set-group">
+        <h4>Kualitas</h4>
+        <div class="set-row"><span>Streaming</span><select id="set-q"><option>1080p</option><option>720p</option><option>480p</option></select></div>
+        <label class="set-row"><span>Tampilkan EXP Popup</span><input type="checkbox" class="sw" id="set-exp" /></label>
+      </div>
+      <div class="set-group">
+        <h4>Tampilan Anime</h4>
+        <label class="set-row"><span>Judul Inggris</span><input type="checkbox" class="sw" id="set-eng" /></label>
+      </div>
+      <div class="set-group">
+        <h4>Notifikasi</h4>
+        <label class="set-row"><span>New Anime</span><input type="checkbox" class="sw" id="set-nnew" checked /></label>
+        <label class="set-row"><span>Subscribe New Episode</span><input type="checkbox" class="sw" id="set-nsub" checked /></label>
+      </div>
+      <div class="set-group">
+        <h4>About</h4>
+        <div class="set-row"><span>Version</span><b>1.0.0 (ReNime)</b></div>
+        <div class="set-row"><span>Minigame</span><b>RaDelWish MANIA</b></div>
+      </div>
+      <button class="btn-save" type="button" onclick="saveSettings()">Simpan Pengaturan</button>
+    </div>
+  </div>
+
+  <!-- NOTIF MODAL -->
+  <div id="modal-notif" class="modal" hidden>
+    <div class="modal-head">
+      <button class="back-btn" onclick="closeModal('modal-notif')">←</button>
+      <b>Notifikasi</b>
+      <span></span>
+    </div>
+    <div class="settings-body">
+      <div class="notif-item"><b>Selamat datang di ReNime!</b><p>Tonton anime gratis dan buka tombol Minigame untuk main RaDelWish MANIA.</p></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
