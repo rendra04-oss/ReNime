@@ -3,7 +3,9 @@
   "appName": "ReNime",
   "webDir": "www",
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "url": "https://rendra04-oss.github.io/ReNime/",
+    "errorPath": "assets/offline.html"
   },
   "android": {
     "allowMixedContent": true
