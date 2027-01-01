@@ -7,3 +7,6 @@ window.RENIME_CONFIG = {
   minigameUrl: 'https://raw.githubusercontent.com/rendra04-oss/RaDelWish/main/dist/radelwish-mania.html',
   minigameTitle: 'RaDelWish MANIA',
 };
+
+// Muat tema liquid glass
+document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="assets/liquid.css">');

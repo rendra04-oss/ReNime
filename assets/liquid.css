@@ -1,0 +1,42 @@
+/* Tema "Akuarium Malam". Untuk mematikan: hapus baris pemuatnya di config.js */
+:root{--bg:#070a1f;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.11);--line:rgba(255,255,255,.16);--mut:#aab4d6;--blue:#6c7bff;--aqua:#4fe3d6;
+--glass:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(130,150,255,.09));
+--shine:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.28)}
+body::before{content:'';position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+background:radial-gradient(circle at 25% 30%,rgba(108,90,255,.55),transparent 34%),radial-gradient(circle at 75% 45%,rgba(40,200,210,.34),transparent 32%),radial-gradient(circle at 45% 78%,rgba(205,80,220,.34),transparent 33%);
+animation:air 18s ease-in-out infinite alternate}
+@keyframes air{to{transform:translate3d(7%,-6%,0) rotate(12deg) scale(1.08)}}
+
+.profile-card,.search-box,.promo-card,.premium-bar,.chat-ticker,.tl-row,.hist-item,.tl-head,.feed-card,.wallet-box,.set-row,.notif-item,.seg,.chip,.day-btn,.ep-btn,.pill-btn,.icon-btn,.back-btn,.load-more,.minigame-btn,.clan-hero,.clan-mini{
+background:var(--glass);border:1px solid var(--line);box-shadow:var(--shine)}
+.profile-card,.promo-card,.tl-head,.feed-card{border-radius:26px}
+.search-box,.minigame-btn{border-radius:999px}
+.premium-bar{border-color:rgba(245,197,66,.5);border-radius:22px}
+.tl-row,.hist-item,.set-row,.chat-ticker{border-radius:20px}
+.chip.on,.day-btn.on,.ep-btn.active,.seg button.on,.btn-save,.sub-btn.on{background:linear-gradient(135deg,#7a6bff,#35c9d6);border-color:rgba(255,255,255,.4);color:#fff}
+.sec-head h2,.top-head h1{letter-spacing:-.3px;text-shadow:0 2px 14px rgba(120,130,255,.55)}
+
+/* Lanjut menonton: item pertama jadi layar besar */
+#recent-row{scroll-snap-type:x proximity}
+.recent-item{width:140px;scroll-snap-align:start}
+.recent-item:first-child{width:86%}
+.recent-thumb{border-radius:18px;border:1px solid var(--line)}
+
+/* Anime terbaru: rak geser */
+#anime-grid{display:flex;overflow-x:auto;gap:12px;padding-bottom:10px;scroll-snap-type:x proximity}
+#anime-grid .pcard{flex:0 0 42%;scroll-snap-align:start}
+.pthumb{border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.tag-new,.tag-rate,.tag-ep,.recent-ep{border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(10,14,40,.72)}
+.tag-new{background:rgba(108,123,255,.9)}
+
+/* Menu bawah: kapsul kaca melayang */
+#bnav{left:12px;right:12px;bottom:calc(10px + var(--sb));height:66px;padding:6px;border-radius:999px;border:1px solid var(--line);
+background:rgba(20,25,60,.55);box-shadow:var(--shine);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+#app{padding-bottom:calc(var(--sb) + 100px)}
+.nav-btn.active .ni{background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(79,227,214,.25));box-shadow:var(--shine);animation:tetes .45s ease}
+@keyframes tetes{0%{transform:scale(.6,.8)}60%{transform:scale(1.18,.9)}100%{transform:scale(1)}}
+
+.modal{background:radial-gradient(circle at 15% 0%,#2b2470,transparent 55%),radial-gradient(circle at 90% 100%,#123f55,transparent 55%),#070a1f}
+.modal-head,.game-bar{background:var(--glass)}
+
+@media (prefers-reduced-motion:reduce){body::before,.nav-btn.active .ni{animation:none}}
