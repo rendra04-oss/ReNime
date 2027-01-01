@@ -315,7 +315,7 @@
       return;
     }
     const top = state.history[0];
-    hero.innerHTML = state.histMode === 'single' ? `<div class="hist-hero" onclick="openModal('modal-player')">
+    hero.innerHTML = state.histMode === 'single' ? `<div class="hist-hero" onclick="document.querySelector('#history-list .hist-item').click()">
       <img src="${esc(top.coverImage || 'assets/icon-512.png')}" alt="" />
       <div class="hist-hero-ov">
         <small>LANJUTKAN</small>
