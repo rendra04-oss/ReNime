@@ -39,8 +39,9 @@
   fr.addEventListener('load', () => {
     let doc;
     try { doc = fr.contentDocument; } catch { return; }
-    if (!doc || !doc.body || !fr.getAttribute('src')) return;
-    let jenis = fr.getAttribute('src').includes('catur') ? 'catur' : null;
+    // Catur Online sudah punya suara sendiri
+    if (!doc || !doc.body || !(fr.getAttribute('src') || '').includes('/meja/')) return;
+    let jenis = null;
     doc.addEventListener('click', (e) => {
       const t = e.target.closest('[data-g]');
       if (t) jenis = { gaple: 'domino', ular: 'dadu', ludo: 'dadu' }[t.dataset.g] || 'kartu';
