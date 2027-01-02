@@ -15,3 +15,4 @@
 /* Angka progres palsu disembunyikan */
 .hist-bar{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.search-row .search-box{flex:1;min-width:0}.search-row input{min-width:0;width:100%}.search-row .minigame-btn{flex:none}
