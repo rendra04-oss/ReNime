@@ -13,4 +13,5 @@ const copy = (src, dst) => {
 
 ['index.html', 'style.css', 'app.js', 'config.js'].forEach((f) => copy(f, path.join(out, f)));
 copy('assets', path.join(out, 'assets'));
+copy('minigames', path.join(out, 'minigames'));
 console.log('www prepared OK');
